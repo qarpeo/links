@@ -16,17 +16,4 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: { public: { version: pkg.version } },
-
-  vite: {
-    ssr: {
-      noExternal: ["vue-router"],
-    },
-    define: {
-      // Guard against SSR runtime errors from packages that reference
-      // Vue compile-time defines in their CJS/ESM output (e.g. vue-router 5.5.2).
-      __VUE_OPTIONS_API__: true,
-      __VUE_PROD_DEVTOOLS__: false,
-      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
-    },
-  },
 })
